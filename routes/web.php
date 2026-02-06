@@ -23,8 +23,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [TaskController::class, 'index'])->name('dashboard');
 
     Route::post('/tasks', [TaskController::class, 'store'])->name('tasks.store');
-    Route::get('/tasks/toggle/{task}', [TaskController::class, 'toggle'])->name('tasks.toggle');
-    Route::get('/tasks/delete/{task}', [TaskController::class, 'destroy'])->name('tasks.destroy');
+    Route::get('/tasks/toggle/{id}', [TaskController::class, 'toggle'])->name('tasks.toggle');
+    Route::get('/tasks/delete/{id}', [TaskController::class, 'destroy'])->name('tasks.destroy');
 });
 
 require __DIR__.'/auth.php';

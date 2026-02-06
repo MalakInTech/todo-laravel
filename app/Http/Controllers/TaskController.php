@@ -2,39 +2,49 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Task;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use App\Models\Task;
 
 class TaskController extends Controller
 {
-   public function index()
+    
+    public function index()
     {
-        $tasks = Auth::user()->tasks()->latest()->get();
+        $tasks = Task::orderBy('created_at', 'desc')->get();
         return view('dashboard', compact('tasks'));
     }
 
+    
     public function store(Request $request)
     {
-        $request->validate(['title' => 'required|min:3|max:255']);
-        Auth::user()->tasks()->create(['title' => $request->title]);
+        $request->validate([
+            'title' => 'required|string|max:255',
+        ]);
+
+        Task::create([
+            'title' => $request->title,
+            'completed' => false
+        ]);
+
         return redirect()->back();
     }
 
-    public function toggle(Task $task)
+    
+    public function toggle($id)
     {
-        if ($task->user_id === Auth::id()) {
-            $task->completed = !$task->completed;
-            $task->save();
-        }
+        $task = Task::findOrFail($id);
+        $task->completed = !$task->completed;
+        $task->save();
+
         return redirect()->back();
     }
 
-    public function destroy(Task $task)
+    
+    public function destroy($id)
     {
-        if ($task->user_id === Auth::id()) {
-            $task->delete();
-        }
+        $task = Task::findOrFail($id);
+        $task->delete();
+
         return redirect()->back();
-}
+    }
 }
