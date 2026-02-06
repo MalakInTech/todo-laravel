@@ -118,7 +118,7 @@ php artisan serve
 
 - After logging in, users are redirected to their dashboard, where they can manage their tasks.
 
-- Each task is linked only to the authenticated user, ensuring privacy.
+- Each task is linked only to the authenticated user to ensure privacy.
 
 
 ## 📧 Contact
